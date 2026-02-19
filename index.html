@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jack Christian Lund — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #111112;
+    --surface: #1a1a1c;
+    --surface2: #222225;
+    --border: rgba(255,255,255,.07);
+    --text: #e8e8e6;
+    --muted: rgba(232,232,230,.45);
+    --accent: #c8c8c4;
+    --highlight: #f0f0ec;
+    --silver: rgba(232,232,230,.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── LAYOUT ── */
+  .page { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+
+  /* ── SIDEBAR ── */
+  aside {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 48px 32px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .avatar-ring {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: var(--accent);
+    background: var(--surface2);
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+
+  .name-block h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--highlight);
+  }
+  .name-block .role {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .contact-block { display: flex; flex-direction: column; gap: 10px; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .contact-item .icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .contact-item a { color: var(--muted); text-decoration: none; transition: color .2s; }
+  .contact-item a:hover { color: var(--highlight); }
+
+  .divider { height: 1px; background: var(--border); }
+
+  .nav-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: .6;
+    margin-bottom: 12px;
+  }
+  nav { display: flex; flex-direction: column; gap: 2px; }
+  nav a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all .2s;
+    border: 1px solid transparent;
+  }
+  nav a:hover { color: var(--highlight); background: var(--silver); border-color: var(--border); }
+
+  .portfolio-cta {
+    margin-top: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: var(--surface2);
+  }
+  .portfolio-cta .cta-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .portfolio-cta a {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+    line-height: 1.6;
+    transition: color .2s;
+  }
+  .portfolio-cta a:hover { color: var(--highlight); }
+
+  /* ── MAIN ── */
+  main {
+    padding: 56px 56px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  /* ── SECTION ── */
+  section { animation: fadeUp .5s ease both; }
+  section:nth-child(1) { animation-delay: .05s; }
+  section:nth-child(2) { animation-delay: .1s; }
+  section:nth-child(3) { animation-delay: .15s; }
+  section:nth-child(4) { animation-delay: .2s; }
+  section:nth-child(5) { animation-delay: .25s; }
+  section:nth-child(6) { animation-delay: .3s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: .6;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── PROFILE ── */
+  .profile-text {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.85;
+    max-width: 640px;
+    border-left: 2px solid var(--surface2);
+    padding-left: 20px;
+  }
+
+  /* ── TIMELINE (education / experience) ── */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .timeline-item:last-child { border-bottom: none; }
+
+  .t-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    opacity: .6;
+    padding-top: 3px;
+    line-height: 1.5;
+  }
+
+  .t-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--highlight);
+    margin-bottom: 2px;
+  }
+  .t-body .org {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    letter-spacing: .5px;
+  }
+  .t-body p, .t-body li {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .t-body ul { list-style: none; padding: 0; }
+  .t-body ul li::before { content: '—  '; opacity: .4; }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .skill-group-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: .6;
+    margin-bottom: 12px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: flex; flex-direction: column; gap: 14px; }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    transition: border-color .2s, background .2s;
+  }
+  .project-card:hover { border-color: rgba(255,255,255,.14); background: var(--surface2); }
+
+  .project-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--highlight);
+    margin-bottom: 6px;
+  }
+  .project-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .project-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .project-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    opacity: .5;
+  }
+  .project-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+  /* ── LANGUAGES ── */
+  .lang-row { display: flex; flex-direction: column; gap: 10px; }
+  .lang-item { display: flex; align-items: center; gap: 16px; }
+  .lang-name { font-size: 13px; color: var(--text); width: 100px; flex-shrink: 0; }
+  .lang-bar { flex: 1; height: 4px; background: var(--surface2); border-radius: 99px; overflow: hidden; max-width: 200px; }
+  .lang-fill { height: 100%; background: linear-gradient(to right, rgba(232,232,230,.3), rgba(232,232,230,.7)); border-radius: 99px; }
+  .lang-level { font-size: 11px; color: var(--muted); opacity: .6; font-family: 'DM Mono', monospace; width: 100px; }
+
+  /* ── PRINT ── */
+  .print-btn {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--surface);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 12px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.4);
+    transition: all .2s;
+    z-index: 100;
+  }
+  .print-btn:hover { background: var(--surface2); border-color: rgba(255,255,255,.15); color: var(--highlight); }
+
+  @media print {
+    aside { position: relative; height: auto; }
+    .print-btn { display: none; }
+    .page { display: grid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 760px) {
+    .page { grid-template-columns: 1fr; }
+    aside { position: relative; height: auto; }
+    main { padding: 32px 24px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="avatar-ring">JCL</div>
+
+    <div class="name-block">
+      <h1>Jack Christian Lund</h1>
+      <div class="role">IT Graduate · Systems Developer</div>
+    </div>
+
+    <div class="contact-block">
+      <div class="contact-item">
+        <span class="icon">📍</span>
+        <span>Horten, Norway</span>
+      </div>
+      <div class="contact-item">
+        <span class="icon">📞</span>
+        <span>+47 482 39 953</span>
+      </div>
+      <div class="contact-item">
+        <span class="icon">✉️</span>
+        <a href="mailto:jackchristianlund@icloud.com">jackchristianlund@icloud.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="icon">💼</span>
+        <a href="https://linkedin.com/in/jack-christian-lund-5b3b11210" target="_blank">LinkedIn</a>
+      </div>
+      <div class="contact-item">
+        <span class="icon">🐙</span>
+        <a href="https://github.com/Jackchristianlund" target="_blank">github.com/Jackchristianlund</a>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+      <div class="nav-label">Sections</div>
+      <nav>
+        <a href="#profile">👤 Profile</a>
+        <a href="#education">🎓 Education</a>
+        <a href="#projects">🚀 Projects</a>
+        <a href="#skills">⚡ Skills</a>
+        <a href="#experience">💼 Experience</a>
+        <a href="#languages">🌐 Languages</a>
+      </nav>
+    </div>
+
+    <div class="portfolio-cta">
+      <div class="cta-label">📁 Student Portfolio</div>
+      <a href="https://jackchristianlund.github.io/portfolio" target="_blank">
+        jackchristianlund.github.io/portfolio
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- PROFILE -->
+    <section id="profile">
+      <div class="section-label">Profile</div>
+      <p class="profile-text">
+        Newly graduated IT professional with a solid technical foundation in systems development, cybersecurity, and IT infrastructure. Seeking to transition from academia into a junior technical role within customer-facing and operational environments. Particularly interested in hands-on roles involving installation, commissioning, service, and maintenance of complex technical systems. Familiar with Linux-based environments, hardware–software troubleshooting, and providing structured technical support both on-site and remotely.
+      </p>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-label">Education</div>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="t-year">2022 – 2025</div>
+          <div class="t-body">
+            <h3>Bachelor's Degree in IT — Systems Development & Computer Technology</h3>
+            <div class="org">University of South-Eastern Norway (USN) · Horten, Norway</div>
+            <ul>
+              <li>Focus on software development, databases, system architecture, and cybersecurity</li>
+              <li>Coursework: Java, Python, SQL, Linux, Object-Oriented Analysis & Design</li>
+              <li>Exchange semester at Queensland University of Technology (QUT), Brisbane, Australia (Jul–Nov 2024) — cybersecurity, network security, threat analysis, and secure systems design</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="t-year">2021 – 2022</div>
+          <div class="t-body">
+            <h3>Cultural Exchange & Nature Studies</h3>
+            <div class="org">Ålesund Folk High School · Ålesund, Norway</div>
+            <p>Cultural exchange, nature studies, and social work.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-label">Project Experience</div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div>
+            <h3>Java Desktop Application — OAP200V</h3>
+            <p>Developed a JavaFX and MySQL desktop application with full CRUD functionality, input validation, error handling, and JDBC integration. Applied object-oriented analysis including use cases, class and sequence diagrams. System architecture documented and source code available on GitHub.</p>
+          </div>
+          <div class="project-meta">
+            <span class="project-year">2025</span>
+            <div class="project-tags">
+              <span class="tag">Java</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">JavaFX</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <h3>Data Visualization & Dashboard Projects</h3>
+            <p>Designed interactive Tableau dashboards with data preparation in RStudio. Built data-driven storytelling dashboards using the V-Dem dataset. Designed and implemented relational databases in MySQL with ER modeling and BCNF normalization.</p>
+          </div>
+          <div class="project-meta">
+            <span class="project-year">2023–2024</span>
+            <div class="project-tags">
+              <span class="tag">Tableau</span>
+              <span class="tag">RStudio</span>
+              <span class="tag">MySQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <h3>Responsive Web Development</h3>
+            <p>Developed a fully responsive website using HTML, CSS, and JavaScript, applying modern front-end practices and user interface design principles.</p>
+          </div>
+          <div class="project-meta">
+            <span class="project-year">2023–2024</span>
+            <div class="project-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JS</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">Technical Skills</div>
+      <div class="skills-grid">
+
+        <div class="skill-group">
+          <div class="skill-group-title">Programming</div>
+          <div class="skill-tags">
+            <span class="tag">Java</span>
+            <span class="tag">Python</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">SQL</span>
+            <span class="tag">PHP</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Tools & Technologies</div>
+          <div class="skill-tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Tableau</span>
+            <span class="tag">RStudio</span>
+            <span class="tag">Wireshark</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Core Competencies</div>
+          <div class="skill-tags">
+            <span class="tag">OO Design</span>
+            <span class="tag">System Analysis</span>
+            <span class="tag">Debugging</span>
+            <span class="tag">Cybersecurity</span>
+            <span class="tag">Tech Documentation</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-label">Professional Experience</div>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="t-year">Aug 2025 – Present</div>
+          <div class="t-body">
+            <h3>Miljøterapeut / BPA</h3>
+            <div class="org">Stendi</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="t-year">Aug 2019 – Present</div>
+          <div class="t-body">
+            <h3>Miljøterapeut / BPA</h3>
+            <div class="org">Horten Municipality</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="t-year">Various</div>
+          <div class="t-body">
+            <h3>Production & Maintenance</h3>
+            <div class="org">Gårdsand AS · SalMar · Gran Hotel Åsgårdstrand</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LANGUAGES & INTERESTS -->
+    <section id="languages">
+      <div class="section-label">Languages</div>
+      <div class="lang-row">
+        <div class="lang-item">
+          <span class="lang-name">Norwegian</span>
+          <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+          <span class="lang-level">Native</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">English</span>
+          <div class="lang-bar"><div class="lang-fill" style="width:90%"></div></div>
+          <span class="lang-level">Fluent</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">Spanish</span>
+          <div class="lang-bar"><div class="lang-fill" style="width:50%"></div></div>
+          <span class="lang-level">Intermediate</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">Chinese</span>
+          <div class="lang-bar"><div class="lang-fill" style="width:20%"></div></div>
+          <span class="lang-level">Basic</span>
+        </div>
+      </div>
+
+      <div style="margin-top:28px">
+        <div class="section-label">Interests</div>
+        <div class="skill-tags">
+          <span class="tag">🎨 Art</span>
+          <span class="tag">✈️ Travelling</span>
+          <span class="tag">⛷️ Alpine Skiing</span>
+          <span class="tag">🎿 Cross-country Skiing</span>
+          <span class="tag">🏛️ Politics</span>
+          <span class="tag">📖 History</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+
+</body>
+</html>
